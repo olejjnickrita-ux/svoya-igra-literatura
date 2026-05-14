@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Своя игра по литературе</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <section id="introScreen" class="intro show">
+    <div class="introCard">
+      <h1 class="introTitle">Своя игра</h1>
+      <p class="introLead">
+        Литературная викторина для 3 команд. Команды выбирают тему и стоимость вопроса,
+        отвечают устно, а ведущий вручную начисляет или снимает баллы.
+      </p>
+      <h2 class="introH2">Правила</h2>
+      <ul class="introList">
+        <li><b>Верный ответ:</b> команда получает баллы вопроса.</li>
+        <li><b>Неверный ответ:</b> баллы вопроса вычитаются.</li>
+        <li><b>Выбор следующего вопроса:</b> переходит к команде, ответившей верно.</li>
+        <li><b>Раунды:</b> в игре 2 раунда.</li>
+      </ul>
+      <button id="startGameBtn" class="btn primary introBtn">Начать игру</button>
+      <div class="introFoot">Литература · 67 урок</div>
+    </div>
+  </section>
+
+  <div id="gameScreen" class="app hidden">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title">Своя игра по литературе</div>
+        <div class="subtitle">Раунд: <b id="roundName">—</b> · Выбирает: <b id="chooserName">—</b></div>
+      </div>
+      <div class="controls">
+        <button id="prevRoundBtn" class="btn" title="Предыдущий раунд">◀</button>
+        <button id="nextRoundBtn" class="btn" title="Следующий раунд">▶</button>
+        <button id="resetBtn" class="btn danger">Сброс</button>
+      </div>
+    </header>
+
+    <main class="wrapper">
+      <section id="players" class="players"></section>
+      <section class="board"><div id="grid" class="grid"></div></section>
+      <div class="hintbar">
+        <div class="hint"><span class="kbd">Клик</span> открыть <span class="kbd">ESC</span> закрыть</div>
+        <div class="hint" id="statusLine">Готово.</div>
+      </div>
+    </main>
+  </div>
+
+  <div id="modalOverlay" class="modalOverlay">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modalTop">
+        <div class="modalTitle">
+          <div class="line1" id="qMeta1">Раунд · Тема</div>
+          <div class="line2" id="qMeta2">Цена</div>
+        </div>
+        <button id="modalCloseBtn" class="modalClose" aria-label="Закрыть">×</button>
+      </div>
+
+      <div class="modalBody">
+        <div id="questionText" class="questionText">Текст вопроса</div>
+        <div id="mediaWrap" class="mediaWrap" style="display:none;"></div>
+        <div id="answerBox" class="answerBox">
+          <div class="label">Ответ</div>
+          <div id="answerText" class="answer">Ответ не указан</div>
+        </div>
+      </div>
+
+      <div class="modalBottom">
+        <div class="left">
+          <button id="timerBtn" class="btn">⏱ 30 сек</button>
+          <button id="showAnswerBtn" class="btn">Показать ответ</button>
+        </div>
+        <div class="right">
+          <select id="whoAnswersSelect" class="select"></select>
+          <button id="correctBtn" class="btn primary">✔ Верно</button>
+          <button id="wrongBtn" class="btn danger">✖ Неверно</button>
+          <button id="closeNoScoreBtn" class="btn">Закрыть без баллов</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>
